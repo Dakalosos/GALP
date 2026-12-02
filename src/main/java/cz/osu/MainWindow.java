@@ -29,18 +29,26 @@ public class MainWindow extends JPanel {
         Point2D p2 = new Point2D(10,90);
         Point2D p3 = new Point2D(90,90);
 
-        BezeirCurve bc = new BezeirCurve(p0, p1, p2, p3);
+        Shape s = new Shape();
+        s.points.add(p0);
+        s.points.add(p1);
+        s.points.add(p2);
+        s.points.add(p3);
+        s.points.add(new Point2D(40,50));
+        s.points.add(new Point2D(20,60));
+        s.draw(vram, Color.white);
 
+        Point2D center = s.getCenter();
 
-        for (int i =0; i < 20; i++){
-            double t = i / 19.0;
-            Point p = bc.getPoint(t);
-
-            vram.setPixel((int)Math.round(p.x), (int)Math.round(p.y), Color.white.getRGB());
-        }
-
+        s.move(-center.x, -center.y);
+        s.scale(0.5);
+        s.rotate(45);
+        s.move(center.x, center.y);
+        s.draw(vram, Color.red);
+        //dalsi hodina -> jak se to dela pomoci maticoveho zapisu
 
         imagePanel.setImage(vram.getImage());
+        //vzit tvar, rotovat o 30 stupnu v jeho stredu, scalnout
     }
 
     static void main() {

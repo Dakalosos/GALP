@@ -53,6 +53,10 @@ public class V_RAM {
     }
 
     public void setPixel(int x, int y, int red, int green, int blue){
+        if (x < 0) return;
+        if (x >= width) return;
+        if (y < 0) return;
+        if (y >= height) return;
 
         rawData[y][x] = 255 << 24 | ((red & 0xFF) << 16) | ((green & 0xFF) << 8) | (blue & 0xFF);
     }

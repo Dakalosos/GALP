@@ -11,7 +11,7 @@ public class Point2D {
         this.y = y;
     }
 
-    public Point getInPoint() {
+    public Point getIntPoint() {
         return new Point((int)Math.round(x), (int)Math.round(y));
     }
 }

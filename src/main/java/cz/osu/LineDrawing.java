@@ -44,5 +44,33 @@ public class LineDrawing {
     }
 
 
+    // Usecka od start po end do vsech smeru (Bresenham), pixely mimo vram se preskoci
+    public static void draw(V_RAM vram, Point start, Point end, Color color) {
+        int rgb = color.getRGB();
 
+        int x = start.x;
+        int y = start.y;
+        int dx = Math.abs(end.x - start.x);
+        int dy = Math.abs(end.y - start.y);
+        int sx = start.x < end.x ? 1 : -1;
+        int sy = start.y < end.y ? 1 : -1;
+        int err = dx - dy;
+
+        while (true) {
+            if (x >= 0 && x < vram.getWidth() && y >= 0 && y < vram.getHeight()) {
+                vram.setPixel(x, y, rgb);
+            }
+            if (x == end.x && y == end.y) break;
+
+            int e2 = 2 * err;
+            if (e2 > -dy) {
+                err -= dy;
+                x += sx;
+            }
+            if (e2 < dx) {
+                err += dx;
+                y += sy;
+            }
+        }
+    }
 }
