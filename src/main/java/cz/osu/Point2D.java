@@ -1,0 +1,17 @@
+package cz.osu;
+
+import java.awt.*;
+
+public class Point2D {
+    double x;
+    double y;
+
+    public Point2D(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    public Point getInPoint() {
+        return new Point((int)Math.round(x), (int)Math.round(y));
+    }
+}
