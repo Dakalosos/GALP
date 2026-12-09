@@ -34,7 +34,7 @@ public class MainWindow extends JPanel {
         s.points.add(p1);
         s.points.add(p2);
         s.points.add(p3);
-        s.points.add(new Point2D(40,50));
+        s.points.add(new Point2D(40,50));01
         s.points.add(new Point2D(20,60));
         s.draw(vram, Color.white);
 
